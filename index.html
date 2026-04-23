@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentiment AI | Intelligence Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.17.0/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="animate-fade">
+            <div class="logo-container">
+                <h1><i data-lucide="brain-circuit"></i> SENTIMENT.AI</h1>
+            </div>
+            <div class="status-badge">
+                <div class="loader" id="model-loader"></div>
+                <span id="status-textText">AI Engine: Loading...</span>
+            </div>
+        </header>
+
+        <main class="grid-layout">
+            <!-- Input Area -->
+            <section class="animate-fade" style="animation-delay: 0.1s;">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Analysis Engine</h2>
+                        <p style="color: var(--text-secondary); font-size: 0.875rem; margin-top: 0.5rem;">
+                            Enter text below to analyze emotional tone and sentiment scoring.
+                        </p>
+                    </div>
+                    <textarea 
+                        id="text-input" 
+                        class="input-area" 
+                        rows="12" 
+                        placeholder="Type or paste content here... (e.g., 'The new interface is incredibly intuitive and fast!')"
+                    ></textarea>
+                    <button id="analyze-btn" class="analyze-btn">
+                        <span id="btn-text">Analyze Intelligence</span>
+                        <div class="loader" id="btn-loader"></div>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Results & Visualization -->
+            <section class="animate-fade" style="animation-delay: 0.2s;">
+                <div class="card" style="margin-bottom: 2rem;">
+                    <div class="card-header">
+                        <h2 class="card-title">Sentiment Profile</h2>
+                    </div>
+                    <div class="result-stat">
+                        <span class="stat-label">Primary Tone</span>
+                        <span id="primary-tone" class="stat-value neutral">Neutral</span>
+                    </div>
+                    <div class="result-stat">
+                        <span class="stat-label">Confidence Score</span>
+                        <span id="confidence-score" class="stat-value">0%</span>
+                    </div>
+                    <div class="result-stat">
+                        <span class="stat-label">Subjectivity</span>
+                        <span id="subjectivity-score" class="stat-value">0%</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Emotional Spectrum</h2>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="sentimentChart"></canvas>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
